@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planillas, Libretas y Fichas - E.E.T. N° 24</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Encabezado Principal -->
+        <header class="header">
+            <div class="logo-area">
+                <div class="logo-icon">📊</div>
+                <div>
+                    <h1>Automatización Académica Integral</h1>
+                    <p class="subtitle">E.E.T. Nº 24 &bull; Carga masiva de Centralizadoras, Libretas de Calificaciones y Fichas de Alumnos</p>
+                </div>
+            </div>
+            <div class="badge-status">
+                <span class="status-dot"></span> Motor Activo
+            </div>
+        </header>
+
+        <!-- Pestañas de Modos de Operación -->
+        <nav class="nav-tabs">
+            <button type="button" class="tab-btn active" data-tab="tab-centralizadora">
+                <span>1. Cargar Centralizadora</span>
+                <small>Planillas de materias &rarr; Centralizadora</small>
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-libretas">
+                <span>2. Completar Libretas</span>
+                <small>Centralizadora &rarr; Libretas por alumno</small>
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-fichas">
+                <span>3. Completar Fichas</span>
+                <small>Centralizadora &rarr; Fichas individuales</small>
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <!-- ==================== PESTAÑA 1: CENTRALIZADORA ==================== -->
+            <div id="tab-centralizadora" class="tab-panel active">
+                <form id="formCentralizadora" class="form-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="step-num">1</div>
+                            <div>
+                                <h2>Planilla Centralizadora</h2>
+                                <p>Seleccione el archivo maestro donde se volcarán todas las notas.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="dropzone" id="dropCentral">
+                                <input type="file" id="fileCentral" accept=".xlsx" style="display:none;">
+                                <div class="dropzone-content" id="previewCentral">
+                                    <div class="dropzone-icon">📋</div>
+                                    <div class="dropzone-title">Arrastre aquí la <strong>Centralizadora (.xlsx)</strong></div>
+                                    <div class="dropzone-sub">o haga clic para examinar archivos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="step-num">2</div>
+                            <div>
+                                <h2>Planillas de Materias</h2>
+                                <p>Arrastre o seleccione todos los Excel individuales de los profesores.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="dropzone" id="dropPlanillas">
+                                <input type="file" id="filePlanillas" accept=".xlsx" multiple style="display:none;">
+                                <div class="dropzone-content" id="previewPlanillas">
+                                    <div class="dropzone-icon">📁</div>
+                                    <div class="dropzone-title">Arrastre aquí los <strong>Excel de materias</strong></div>
+                                    <div class="dropzone-sub">Puede seleccionar varios archivos a la vez</div>
+                                </div>
+                            </div>
+                            <div id="countPlanillasBar" class="file-count-bar" style="display:none;">
+                                <span id="countPlanillasText">0 archivos cargados</span>
+                                <button type="button" class="btn-link" id="btnClearPlanillas">Limpiar selección</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card full-width">
+                        <div class="card-header">
+                            <div class="step-num">3</div>
+                            <div>
+                                <h2>Opciones de Carga</h2>
+                                <p>Indique los términos que desea sincronizar en la Centralizadora.</p>
+                            </div>
+                        </div>
+                        <div class="card-body options-grid">
+                            <div class="options-group">
+                                <label class="group-title">Hojas a completar:</label>
+                                <div class="checkbox-row">
+                                    <label class="checkbox-label"><input type="checkbox" name="termCent" value="1c" checked><span>1º Cuatrimestre</span></label>
+                                    <label class="checkbox-label"><input type="checkbox" name="termCent" value="2c" checked><span>2º Cuatrimestre</span></label>
+                                    <label class="checkbox-label"><input type="checkbox" name="termCent" value="final" checked><span>Calificación Final</span></label>
+                                    <label class="checkbox-label"><input type="checkbox" name="termCent" value="definitiva" checked><span>Calificación Definitiva</span></label>
+                                </div>
+                            </div>
+                            <div class="options-group">
+                                <label class="group-title">Modo de actualización:</label>
+                                <div class="radio-row">
+                                    <label class="radio-label"><input type="radio" name="overwriteCent" value="true" checked><span>Sobrescribir y actualizar todas las notas</span></label>
+                                    <label class="radio-label"><input type="radio" name="overwriteCent" value="false"><span>Solo completar casilleros vacíos</span></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary btn-large" id="btnSubmitCent">
+                                <span>⚡</span> Ejecutar Carga en Centralizadora
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ==================== PESTAÑA 2: LIBRETAS ==================== -->
+            <div id="tab-libretas" class="tab-panel">
+                <form id="formLibretas" class="form-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="step-num">1</div>
+                            <div>
+                                <h2>Centralizadora (Origen de Notas)</h2>
+                                <p>Seleccione la Centralizadora que contiene las notas finales del curso.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="dropzone" id="dropCentralLib">
+                                <input type="file" id="fileCentralLib" accept=".xlsx" style="display:none;">
+                                <div class="dropzone-content" id="previewCentralLib">
+                                    <div class="dropzone-icon">📋</div>
+                                    <div class="dropzone-title">Arrastre aquí la <strong>Centralizadora (.xlsx)</strong></div>
+                                    <div class="dropzone-sub">o haga clic para examinar archivos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="step-num">2</div>
+                            <div>
+                                <h2>Libreta de Calificaciones (Destino)</h2>
+                                <p>Plantilla con una pestaña por alumno (ej: 4°1°CSGAO-LIBRETAS.xlsx).</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="dropzone" id="dropLibreta">
+                                <input type="file" id="fileLibreta" accept=".xlsx" style="display:none;">
+                                <div class="dropzone-content" id="previewLibreta">
+                                    <div class="dropzone-icon">📕</div>
+                                    <div class="dropzone-title">Arrastre aquí el <strong>Excel de Libretas (.xlsx)</strong></div>
+                                    <div class="dropzone-sub">o haga clic para examinar archivos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card full-width">
+                        <div class="card-header">
+                            <div class="step-num">3</div>
+                            <div>
+                                <h2>Filas de Calificación a Completar</h2>
+                                <p>Corresponde exactamente a los sectores resaltados en la libreta escolar.</p>
+                            </div>
+                        </div>
+                        <div class="card-body options-grid">
+                            <div class="options-group">
+                                <label class="group-title">Notas que se escriben en la libreta:</label>
+                                <div class="filter-row">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="minGradeLibCheck" checked>
+                                        <span>Cargar solo notas aprobadas, iguales o mayores a</span>
+                                    </label>
+                                    <input type="number" id="minGradeLib" class="input-nota" value="6" min="1" max="10" step="0.5">
+                                </div>
+                                <p class="hint">Las notas menores a ese valor se dejan en blanco, no se escriben.</p>
+                            </div>
+                            <div class="options-group">
+                                <label class="group-title">Filas en cada hoja de alumno:</label>
+                                <div class="checkbox-row">
+                                    <label class="checkbox-label"><input type="checkbox" name="termLib" value="2c" checked><span>Fila 12: 2º Cuatrimestre (Amarillo)</span></label>
+                                    <label class="checkbox-label"><input type="checkbox" name="termLib" value="final" checked><span>Fila 13: Calificación Final (Amarillo)</span></label>
+                                    <label class="checkbox-label"><input type="checkbox" name="termLib" value="definitiva" checked><span>Fila 17: Calificación Definitiva (Amarillo)</span></label>
+                                    <label class="checkbox-label"><input type="checkbox" name="termLib" value="1c"><span>Fila 11: 1º Cuatrimestre (Opcional)</span></label>
+                                </div>
+                            </div>
+                            <div class="options-group">
+                                <div class="info-box">
+                                    <strong>💡 Mapeo Automático:</strong>
+                                    El sistema detecta a cada alumno por su DNI en la celda P5 de su hoja y ubica sus notas en las columnas correspondientes de cada materia.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary btn-large" id="btnSubmitLib">
+                                <span>⚡</span> Volcar Notas a Libretas
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ==================== PESTAÑA 3: FICHAS ==================== -->
+            <div id="tab-fichas" class="tab-panel">
+                <form id="formFichas" class="form-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="step-num">1</div>
+                            <div>
+                                <h2>Centralizadora (Origen de Notas)</h2>
+                                <p>Seleccione la Centralizadora que contiene las notas finales del curso.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="dropzone" id="dropCentralFicha">
+                                <input type="file" id="fileCentralFicha" accept=".xlsx" style="display:none;">
+                                <div class="dropzone-content" id="previewCentralFicha">
+                                    <div class="dropzone-icon">📋</div>
+                                    <div class="dropzone-title">Arrastre aquí la <strong>Centralizadora (.xlsx)</strong></div>
+                                    <div class="dropzone-sub">o haga clic para examinar archivos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="step-num">2</div>
+                            <div>
+                                <h2>Fichas de Alumnos (Destino)</h2>
+                                <p>Archivo con la ficha personal de cada alumno en su hoja (ej: 4°1°-CS GAO-ARIEL.xlsx).</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="dropzone" id="dropFicha">
+                                <input type="file" id="fileFicha" accept=".xlsx" style="display:none;">
+                                <div class="dropzone-content" id="previewFicha">
+                                    <div class="dropzone-icon">📄</div>
+                                    <div class="dropzone-title">Arrastre aquí el <strong>Excel de Fichas (.xlsx)</strong></div>
+                                    <div class="dropzone-sub">o haga clic para examinar archivos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card full-width">
+                        <div class="card-header">
+                            <div class="step-num">3</div>
+                            <div>
+                                <h2>Columnas de Calificación a Completar</h2>
+                                <p>Corresponde exactamente a los sectores resaltados en la ficha individual.</p>
+                            </div>
+                        </div>
+                        <div class="card-body options-grid">
+                            <div class="options-group">
+                                <label class="group-title">Notas que se escriben en la ficha:</label>
+                                <div class="filter-row">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="minGradeFichaCheck" checked>
+                                        <span>Cargar solo notas aprobadas, iguales o mayores a</span>
+                                    </label>
+                                    <input type="number" id="minGradeFicha" class="input-nota" value="6" min="1" max="10" step="0.5">
+                                </div>
+                                <p class="hint">Las notas menores a ese valor se dejan en blanco, no se escriben.</p>
+                            </div>
+                            <div class="options-group">
+                                <label class="group-title">Columnas en cada hoja de alumno:</label>
+                                <div class="checkbox-row">
+                                    <label class="checkbox-label"><input type="checkbox" name="termFicha" value="2c" checked><span>Columna J (10): 2º Cuatrimestre (Amarillo)</span></label>
+                                    <label class="checkbox-label"><input type="checkbox" name="termFicha" value="final" checked><span>Columna K (11): Calificación Final (Amarillo)</span></label>
+                                    <label class="checkbox-label"><input type="checkbox" name="termFicha" value="definitiva" checked><span>Columna U (21): Calificación Definitiva</span></label>
+                                    <label class="checkbox-label"><input type="checkbox" name="termFicha" value="1c"><span>Columna H (8): 1º Cuatrimestre (Opcional)</span></label>
+                                </div>
+                            </div>
+                            <div class="options-group">
+                                <div class="info-box">
+                                    <strong>💡 Mapeo Automático:</strong>
+                                    El sistema detecta a cada alumno por su DNI en la cabecera de la ficha (Fila 3) y busca fila por fila cada espacio curricular para volcar la nota correcta.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary btn-large" id="btnSubmitFicha">
+                                <span>⚡</span> Volcar Notas a Fichas
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sección de Progreso / Spinner -->
+            <div id="loadingSection" class="loading-section" style="display:none;">
+                <div class="spinner"></div>
+                <h3>Procesando y volcando calificaciones...</h3>
+                <p id="loadingStatusText">Analizando planillas, detectando materias y mapeando alumnos por DNI...</p>
+            </div>
+
+            <!-- Sección de Resultados -->
+            <div id="resultsSection" class="results-section" style="display:none;">
+                <div class="results-banner">
+                    <div class="banner-info">
+                        <div class="success-icon">✅</div>
+                        <div>
+                            <h2 id="resultsTitle">¡Proceso completado con éxito!</h2>
+                            <p id="resultsSub">El archivo ha sido generado y guardado en tu equipo.</p>
+                            <p class="saved-path-text">📁 Ubicación en disco: <code id="lblPhysicalPath">-</code></p>
+                        </div>
+                    </div>
+                    <div class="action-buttons-group">
+                        <button type="button" id="btnDownload" class="btn btn-success btn-large">
+                            <span>📥</span> <span id="btnDownloadText">Descargar Archivo Excel</span>
+                        </button>
+                        <button type="button" id="btnOpenExcel" class="btn btn-primary">
+                            <span>📊</span> Abrir directamente en Excel
+                        </button>
+                        <button type="button" id="btnOpenFolder" class="btn btn-outline">
+                            <span>📂</span> Abrir Carpeta
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Métricas -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" id="metric1">0</div>
+                        <div class="metric-label" id="metric1Label">Procesados</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metric2">0</div>
+                        <div class="metric-label" id="metric2Label">Alumnos Impactados</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metric3">0</div>
+                        <div class="metric-label" id="metric3Label">Notas Volcadas</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metric4">0s</div>
+                        <div class="metric-label">Tiempo de Ejecución</div>
+                    </div>
+                    <div class="metric-card metric-card-muted" id="metricOmitidasCard" style="display:none;">
+                        <div class="metric-value" id="metric5">0</div>
+                        <div class="metric-label">Notas no cargadas (menores al mínimo)</div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Detalle -->
+                <div class="card full-width" id="resultsTableCard">
+                    <div class="card-header">
+                        <h2 id="resultsTableTitle">Detalle de Carga</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead id="resultsTableHead">
+                                <!-- Dinámico -->
+                            </thead>
+                            <tbody id="resultsTableBody">
+                                <!-- Dinámico -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Advertencias y Observaciones -->
+                <div id="warningsCard" class="card full-width" style="display:none;">
+                    <div class="card-header warning-header">
+                        <h2>⚠️ Observaciones (<span id="warningsCount">0</span>)</h2>
+                    </div>
+                    <div class="card-body">
+                        <ul id="warningsList" class="warnings-list">
+                            <!-- Dinámico -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Sistema Automatizado de Gestión Académica &bull; Compatible con Windows, Excel (.xlsx) y formatos oficiales de secundarias técnicas.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

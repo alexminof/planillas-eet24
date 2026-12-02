@@ -1,0 +1,19 @@
+# Dependencias y builds
+node_modules/
+dist/
+out/
+*.log
+npm-debug.log*
+
+# Salidas generadas
+*.tmp
+
+# Carpeta de salida en tiempo de ejecución (puede contener datos de alumnos)
+ARCHIVOS_COMPLETADOS/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Artefactos internos de flujo de trabajo
+odd/

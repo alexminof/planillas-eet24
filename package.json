@@ -1,0 +1,33 @@
+{
+  "name": "planillas-eet24",
+  "version": "2.0.0",
+  "description": "Carga masiva de notas en libretas y fichas de alumnos (E.E.T. N 24). Version portable para docentes.",
+  "main": "src/server.js",
+  "bin": "src/server.js",
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/",
+    "build": "node tools/build-portable.js"
+  },
+  "pkg": {
+    "assets": [
+      "src/public/**/*",
+      "node_modules/generator-function/*.mjs"
+    ],
+    "outputPath": "dist"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.25.0"
+  },
+  "overrides": {
+    "is-generator-function": "1.0.10"
+  }
+}
